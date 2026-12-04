@@ -2,7 +2,7 @@
 
 The complete working application (FastAPI backend, React + TypeScript dashboard, data pipeline and
 ML components) is included as the Git submodule `final-project/`, pinned to commit
-`1cc1ecf83ceab668079569adc0bb57658c55af65` (tag `depi-r5-submission`).
+`b754f7f3efc17af1eff6b308ef9a6815c58edbe9` (tag `depi-r5-submission-v2`).
 
 ## Authorship and source
 

@@ -1,20 +1,20 @@
-# تقرير تدقيق جودة البيانات والتنظيف الكامل
+# Complete Data Cleaning and Data Quality Audit Report
 
-- **تاريخ التدقيق:** 2026-10-28
-- **مرجع المصادر:** `main@6755883a8c043592d349cace4cd84aaae81d73d0+GoogleDrive:International_Tech_Jobs_Filtered.zip`
-- **النطاق:** `all_declared_sources_available`
-- **البيانات المنظفة:** `data/processed/jobs_cleaned_audited.csv.gz`
-- **SHA-256 للبيانات المنظفة:** `6f53340a00a17f4a6d86087a6bf6d98a4fce1a1bb79b795b6237f87fd927fd72`
+- **Audit date:** 2026-10-28
+- **Source reference:** `main@6755883a8c043592d349cace4cd84aaae81d73d0+GoogleDrive:International_Tech_Jobs_Filtered.zip`
+- **Scope:** `all_declared_sources_available`
+- **Cleaned data:** `data/processed/jobs_cleaned_audited.csv.gz`
+- **SHA-256 of cleaned data:** `6f53340a00a17f4a6d86087a6bf6d98a4fce1a1bb79b795b6237f87fd927fd72`
 
-## النطاق واستعادة المصادر
+## Scope and Source Recovery
 
-شمل التشغيل **7 ملفات وظائف و775,155 صفًا**، إضافةً إلى ملفات base الثلاثة المستخدمة لمراجعة إثراء المهارات فقط. احتُفظ بكل صف: **0 صف محذوف**. المصادر الخام لم تُعدّل.
+The run included **7 job files and 775,155 rows**, in addition to the three base files used only for skill-enrichment review. Every row was retained: **0 rows deleted**. Raw sources were not modified.
 
-ملاحظة provenance: ملف International استُعيد من ZIP في Google Drive. تاريخ تعديل Drive المسجل `2026-10-31` لاحق لتاريخ التدقيق `2026-10-28`؛ سُجل الفرق ولم يُعامل تاريخ الملف كتاريخ نشر أو جمع.
+Provenance note: The International file was recovered from a ZIP in Google Drive. The recorded Drive modification date `2026-10-31` is later than the audit date `2026-10-28`; this difference was recorded, and the file date was not treated as a publication or collection date.
 
-### جرد المصادر المختارة
+### Selected Source Inventory
 
-| المصدر | الصفوف | SHA-256 (بادئة) | exact duplicates محفوظة |
+| Source | Rows | SHA-256 (prefix) | Exact duplicates retained |
 |---|---:|---|---:|
 | `International_Tech_Jobs_Filtered.csv` | 705,866 | `1c168e124207d289` | 80 |
 | `Merged_Tech_Jobs_45k_skills_enriched_AFTER_ADDING_SKILLS.xlsx` | 45,591 | `15077471b52af54c` | 11 |
@@ -24,11 +24,11 @@
 | `startup_jobs_foreign_after_adding_skills.csv` | 3,543 | `4edcf9fca5861667` | 0 |
 | `tech_jobs_jooble_careerjet_AGNABY_after_adding_skills.csv` | 18,583 | `bb7f57371e7a9e8d` | 0 |
 
-## التغطية والمفقود قبل/بعد
+## Coverage and Missing Values Before/After
 
-التغطية الكاملة لكل عمود خام موجودة في `raw_source_column_coverage.csv`, ولكل عمود نهائي وفي كل مصدر في `cleaned_column_coverage.csv`. الحقول المشتركة ملخصة أدناه؛ المفقود لا يُستبدل إلا في الأعمدة المشتقة المسموح بها، والراتب الأصلي يبقى كما ورد.
+Complete coverage for every raw column is available in `raw_source_column_coverage.csv`, and for every final column and each source in `cleaned_column_coverage.csv`. Common fields are summarized below; missing values are replaced only in permitted derived columns, while the original salary remains as provided.
 
-| الحقل المنطقي | المصدر | مفقود قبل | النسبة قبل | مفقود بعد | النسبة بعد | أثر النقص |
+| Logical field | Source | Missing before | Before % | Missing after | After % | Missingness impact |
 |---|---|---:|---:|---:|---:|---|
 | title | `International_Tech_Jobs_Filtered.csv` | 0 | 0.0% | 0 | 0.0% | high |
 | country | `International_Tech_Jobs_Filtered.csv` | 43 | 0.0061% | 43 | 0.0061% | high |
@@ -80,64 +80,64 @@
 | publication_date | `tech_jobs_jooble_careerjet_AGNABY_after_adding_skills.csv` | 18,583 | 100.0% | 18,583 | 100.0% | medium |
 | source_collection_date | `tech_jobs_jooble_careerjet_AGNABY_after_adding_skills.csv` | 18,583 | 100.0% | 18,583 | 100.0% | medium |
 
-- عدد أعمدة dataset النهائي: **123**؛ جرى فحص نوع كل عمود، والأنواع المخالفة: **0**.
-- الحقول المنطقية قبل/بعد: **775,155 / 775,155**؛ الفارق **0**.
-- تقرير الأنواع الخام يتعامل مع CSV/XLSX كنص المصدر ويحصر الأشكال الرقمية/المنطقية/التاريخية المكتشفة؛ التحويل المنطقي محصور في الأعمدة المشتقة.
+- Number of columns in the final dataset: **123**; every column's data type was checked, and the number of type violations was: **0**.
+- Logical fields before/after: **775,155 / 775,155**; difference: **0**.
+- The raw type report treats CSV/XLSX values as source text and identifies detected numeric/boolean/date-like patterns; logical conversion is restricted to derived columns.
 
-## مراجعة الأنواع والتواريخ والتوحيد
+## Type, Date, and Standardization Review
 
-- أعمدة المصدر المفحوصة: **189** سجل عمود/مصدر؛ أعمدة النتيجة المفحوصة: **123**.
-- حقل وقت الجمع الصريح المكتشف: **0**. إذا لم يظهر حقل جمع، تبقى قيمة collection فارغة؛ لم تُستخدم تواريخ Drive أو modified كبديل.
-- `posted_at_iso` يقرأ حقول النشر فقط. `source_updated_at_iso` مستقل، ولا يتحول إلى نشر. `source_collected_at_iso` يقرأ أعمدة الجمع/السحب الصريحة فقط.
-- الدول: aliases صريحة فقط في `country_standardized`؛ النص الخام محفوظ. العنوان يبقى دلاليًا كما هو مع تطبيع المسافات و`title_key` غير حساس لحالة الأحرف فقط. لم يُدمج عنوانان متشابهان تلقائيًا.
-- المواقع والمدن والمناطق الخام محفوظة؛ أضيف `location_clean` لتطبيع المسافات و`location_key` للمقارنة النصية. تصنيفات العمل/نوع التوظيف و`role_family` أعمدة مشتقة مع الاحتفاظ بالقيم الخام.
-- نتائج النوع والتاريخ والتوحيد: `cleaned_column_type_audit.csv`, `raw_source_type_audit.csv`, `date_quality_audit.csv`, `country_standardization_audit.csv`, و`role_family_profile.csv`.
+- Inspected source columns: **189** source/column records; inspected result columns: **123**.
+- Explicit collection-time fields detected: **0**. If no collection field is present, the collection value remains empty; Drive dates or modified timestamps were not used as substitutes.
+- `posted_at_iso` reads publication fields only. `source_updated_at_iso` is independent and is not converted into a publication date. `source_collected_at_iso` reads explicit collection/scraping columns only.
+- Countries: explicit aliases only in `country_standardized`; raw text is preserved. Titles remain semantically unchanged, with whitespace normalization and a case-insensitive `title_key` only. Similar titles were not automatically merged.
+- Raw locations, cities, and regions are preserved; `location_clean` was added for whitespace normalization and `location_key` for textual comparison. Work-mode/employment-type classifications and `role_family` are derived columns, while raw values are retained.
+- Type, date, and standardization results: `cleaned_column_type_audit.csv`, `raw_source_type_audit.csv`, `date_quality_audit.csv`, `country_standardization_audit.csv`, and `role_family_profile.csv`.
 
-## التكرارات والقيم الشاذة
+## Duplicates and Outliers
 
-- exact داخل المصدر محفوظ وموسوم: **91**.
-- مرشحو التطابق عبر المصادر: raw-row **0**، URL **1**، توقيع إعلان **1**؛ near duplicate **0** زوجًا.
-- لم يُحذف أو يُدمج أي مرشح. جرى تخطي **478** كتل متشابهة كبيرة (>60 صفًا) في المقارنة الثنائية المكلفة؛ لم تُحذف سجلاتها، وتُذكر حدود الفحص صراحة.
-- قيم الرواتب التي تخرج عن IQR أو الحدود الواسعة تبقى في الملف وتُوسم للمراجعة. جدول `annual_salary_statistics_actual.csv` يتضمن الحد الأدنى والأعلى مع العلامة، ولا يحذف أو يقص قيمة.
-- كل المرشحين للتكرار في `duplicate_review_candidates.csv`؛ العلامة ليست تأكيدًا أن الإعلانات تمثل الوظيفة نفسها.
+- Exact duplicates within sources were retained and flagged: **91**.
+- Cross-source match candidates: raw-row **0**, URL **1**, job-posting signature **1**; near duplicates: **0** pairs.
+- No candidate was deleted or merged. **478** large similar blocks (>60 rows) were skipped in the computationally expensive pairwise comparison; their records were not deleted, and the inspection limitations are explicitly documented.
+- Salary values outside the IQR or broad thresholds remain in the file and are flagged for review. The `annual_salary_statistics_actual.csv` table includes the minimum and maximum values with their flags; no value is deleted or capped.
+- All duplicate candidates are recorded in `duplicate_review_candidates.csv`; a flag does not confirm that the postings represent the same job.
 
-## توحيد الرواتب والتقدير الاصطناعي
+## Salary Standardization and Synthetic Estimation
 
-- `salary_raw` و`salary_candidate_raw` و`salary_original` و`source_row_json` تحفظ أصل الراتب. القيم المحولة/السنوية أعمدة منفصلة.
-- العملة الأساسية: **USD**؛ القيم السنوية النظيرة متاحة في **USD وEGP وSAR**. اختيار USD كقاعدة قرار افتراضي موثق لأن المستخدم لم يحدد قاعدة وحيدة؛ تُعرض العملات الثلاث معًا.
-- معدلات التحويل مؤرخة **2026-10-28**؛ USD→EGP = **56.129**، USD→SAR = **3.75**. التحويل من العملات الأخرى إلى USD موثق لكل عملة في `salary_fx_rates_used.csv` و`data/reference/fx_rates_2026-10-28.json`. جميع الرواتب، حتى ذات تاريخ نشر أقدم، حُولت بسعر يوم التدقيق؛ لا يوجد تعديل تضخم أو PPP.
-- عوامل السنونة: الشهر ×12.0، الأسبوع ×52.0، يوم العمل ×260.0، الساعة ×2080.0؛ افتراض الساعة **40 × 52 = 2,080**. فترة غير معروفة لا تُسنون تخمينًا.
-- أعداد الحالة النهائية: Actual **6,937**، Estimated **735,952**، Unverified **32,206**، Not disclosed **56**، Unparseable **4**، Missing بلا تقدير **0**.
-- قِيَم راتب مفقودة أصلًا ملئت بتقدير Synthetic وموسومة Estimated: **715,390**. المصدر يبقى فارغًا في `salary_original`؛ لا تُعرض التقديرات كرواتب معلنة أو كمصادر خارجية. المنهج وعدد مراجع كل سجل والثقة في أعمدته.
-- راتب أصلي مفقود لكن لم يُقدّر لعدم وجود مرجع كافٍ: **0**؛ القيم غير المفصح عنها لا تُقدّر، والنص غير القابل للتحليل لا يُستبدل.
-- تغطية الراتب السنوي بعد التحويل: USD **739,484**، EGP **739,484**، SAR **739,484**.
-- الرواتب الأصلية المفقودة قبل التقدير: **715,390**؛ القيم synthetic لا تدخل في إحصاءات Actual أو تدريب مرجع التقدير.
-- نموذج التقدير: وسيط من Actual المصدرية المؤهلة فقط، بتدرج بلد+عنوان، بلد+عائلة دور+خبرة، بلد+عائلة، عالمي+عائلة+خبرة، عالمي+عائلة، ثم عالمي. أهلية التدريب: `salary_value_type=actual_reported` و`salary_statistics_eligible=yes`، وعملة وفترة معلنتان وقيمة سنوية USD موجبة صالحة؛ استُخدمت **3,354** سجلات في **2,395** مجموعات. الأعداد حسب المصدر/العملة والسياسة في `salary_model_and_fx_policy.json`. قيم IQR المتطرفة تبقى ولا تُحذف، والوسيط مقاوم لها؛ Q1–Q3 للمجموعة المرجعية نطاق Synthetic مرجعي لا نطاق راتب معلن.
-- يظل `Actual` مبلغًا ظهر في ملف المصدر ولم يُتحقق حيًا من الإعلان. `Unverified` ليس راتبًا محققًا. التقديرات الموروثة تبقى `Estimated` لكن غير متحققة.
+- `salary_raw`, `salary_candidate_raw`, `salary_original`, and `source_row_json` preserve the original salary information. Converted/annualized values are stored in separate columns.
+- Base currency: **USD**; equivalent annual values are available in **USD, EGP, and SAR**. USD was selected as the default base because the user did not specify a single base currency; all three currencies are displayed together.
+- Exchange rates are dated **2026-10-28**; USD→EGP = **56.129**, USD→SAR = **3.75**. Conversion from other currencies to USD is documented for each currency in `salary_fx_rates_used.csv` and `data/reference/fx_rates_2026-10-28.json`. All salaries, including those with older publication dates, were converted using the audit-date exchange rates; no inflation or PPP adjustment was applied.
+- Annualization factors: month ×12.0, week ×52.0, working day ×260.0, hour ×2080.0; the hourly assumption is **40 × 52 = 2,080**. An unknown period is not annualized using an estimate.
+- Final status counts: Actual **6,937**, Estimated **735,952**, Unverified **32,206**, Not disclosed **56**, Unparseable **4**, Missing without estimate **0**.
+- Originally missing salary values were filled using Synthetic estimates and flagged as Estimated: **715,390**. The source remains empty in `salary_original`; estimates are not presented as disclosed salaries or external sources. The methodology, number of references for each record, and confidence are documented in their respective columns.
+- Originally missing salaries that were not estimated due to insufficient references: **0**; undisclosed values are not estimated, and unparseable text is not replaced.
+- Annual salary coverage after conversion: USD **739,484**, EGP **739,484**, SAR **739,484**.
+- Originally missing salaries before estimation: **715,390**; synthetic values are excluded from Actual statistics and from training the estimation reference.
+- Estimation model: median of eligible source Actual records, using a hierarchy of country+title, country+role family+experience, country+role family, global+role family+experience, global+role family, and then global. Training eligibility: `salary_value_type=actual_reported` and `salary_statistics_eligible=yes`, with a declared currency and period and a valid positive annual USD value; **3,354** records across **2,395** groups were used. Counts by source/currency and policy are documented in `salary_model_and_fx_policy.json`. IQR outliers remain and are not deleted; the median is robust to them. Q1–Q3 for the reference group represent a Synthetic reference range, not a disclosed salary range.
+- `Actual` remains an amount that appeared in the source file and was not independently verified against a live job posting. `Unverified` is not a verified salary. Inherited estimates remain `Estimated` but unverified.
 
-### ملفات الرواتب
+### Salary Files
 
-- `salary_estimate_summary.csv` حسب البلد/العائلة/المنهج؛ `salary_fx_rates_used.csv` أسعار العملة؛ `annual_salary_statistics_actual.csv` إحصاءات الرواتب الفعلية المحولة سنويًا؛ `salary_statistics_actual.csv` الإحصاءات الأصلية حسب العملة والفترة.
-- `salary_review_candidates.csv` لحالات مراجعة العملة/الفترة/المصدر/النطاق. لا تُخلط الرواتب المعلنة بالتقديرات.
+- `salary_estimate_summary.csv` by country/family/method; `salary_fx_rates_used.csv` exchange rates; `annual_salary_statistics_actual.csv` statistics for actual salaries converted to annual values; `salary_statistics_actual.csv` original statistics by currency and period.
+- `salary_review_candidates.csv` for cases requiring review of currency/period/source/range. Disclosed salaries must not be mixed with estimates.
 
-## المهارات والحقول المرتبطة
+## Skills and Related Fields
 
-- صفوف بها tokens مهارات: **677,101**؛ مجموع assignments canonical: **4,026,953**.
-- التكرار داخل قائمة المهارة يُزال فقط من القائمة المشتقة؛ `skills_raw` لا يتغير. alias mapping صريح/محافظ؛ المصطلحات غير المراجعة تبقى exact-only ولا تُستبدل بمرادفات.
-- الاختبارات تشمل تطابق عدد مهارات JSON مع العدّ، اتساق USD↔EGP/SAR، ترتيب حدود الراتب، عدم ترقية updated إلى posted، حالة `Estimated` ومصدرها، ومعرّفات السجلات.
-- `field_consistency_checks.csv` يسجل كل فحص وعدد المخالفات. إذا ظهر أي إخفاق، يجب مراجعته قبل استهلاك الملف.
+- Rows containing skill tokens: **677,101**; total canonical assignments: **4,026,953**.
+- Duplicates within a skill list are removed only from the derived list; `skills_raw` remains unchanged. Alias mapping is explicit/conservative; unreviewed terms remain exact-only and are not replaced with synonyms.
+- Tests include matching the number of skills in JSON with the count, USD↔EGP/SAR consistency, salary-bound ordering, preventing updated dates from being promoted to posted dates, `Estimated` status and its source, and record identifiers.
+- `field_consistency_checks.csv` records every check and the number of violations. If any failure appears, it must be reviewed before consuming the file.
 
-## قاعدة البيانات وإعادة التحليل
+## Database and Reanalysis
 
-- فحص SQLite الداخلي لقراءة CSV وتجميع الرواتب: `passed`؛ 775,155 صفًا، 1,957 مجموعة راتب، 0 اختلافًا. هذا ليس مقارنة مع قاعدة المشروع المفقودة.
-- مطابقة قاعدة البيانات الخارجية: `not_checked`؛ قاعدة المشروع السابقة وحزمة Parquet غير متاحتين في checkout، ولم يُمرر `--database-validation-json`.
-- لا توجد مقارنة تاريخية أو تحقق لقاعدة خارجية؛ لا يُفترض أن قاعدة كاملة أُعيد بناؤها. فحص SQLite الداخلي لا يثبت أن الإعلانات نشطة أو أن حقوق إعادة التوزيع متاحة.
+- Internal SQLite check for reading CSV and aggregating salaries: `passed`; 775,155 rows, 1,957 salary groups, 0 differences. This is not a comparison against the missing project database.
+- External database matching: `not_checked`; the previous project database and Parquet package were unavailable in the checkout, and `--database-validation-json` was not passed.
+- No historical comparison or external database validation was performed; it must not be assumed that a complete database was rebuilt. The internal SQLite check does not prove that postings are currently active or that redistribution rights are available.
 
-## سجل التغييرات والملفات الناتجة
+## Change Log and Output Files
 
-كل تعديل فعلي على أعمدة مشتقة، وكل عملية تحويل/تقدير للراتب، لها سجل صفّي في `cleaning_change_log.csv.gz`؛ ملخص العمليات في `cleaning_change_summary.csv`. التكرارات/outliers غير المحذوفة تسجل كمرشحات مراجعة لا كتغييرات.
+Every actual modification to derived columns and every salary conversion/estimation operation has a row-level record in `cleaning_change_log.csv.gz`; the operations summary is in `cleaning_change_summary.csv`. Non-deleted duplicates/outliers are recorded as review candidates, not as changes.
 
-لإبقاء مستودع Git خفيفًا ومن دون نسخ الداتا، تُتبع نسخة هذا التقرير وملخصات الجودة الصغيرة اللازمة للدفتر فقط. ملف الوظائف المنظف، المصادر الخام، سجل التغييرات المضغوط، قوائم المراجعة الصفّية والجداول المولّدة الأخرى لا تُضاف إلى Git؛ الداتا المعتمدة موجودة في Drive، ويمكن إعادة توليد تقارير التشغيل الكاملة من السكربتات بعد استعادة المصادر.
+To keep the Git repository lightweight and avoid copying the data, only this report version and the small quality summaries required for the notebook are tracked. The cleaned job file, raw sources, compressed change log, row-level review lists, and other generated tables are not added to Git; the approved data is stored in Drive, and the complete run reports can be regenerated from the scripts after restoring the sources.
 
 - **actual_salary_statistics:** `analysis/reports/data_cleaning/salary_statistics_actual.csv`
 - **cleaned_dataset:** `data/processed/jobs_cleaned_audited.csv.gz`
@@ -171,10 +171,10 @@
 - **cleaning_change_summary:** `analysis/reports/data_cleaning/cleaning_change_summary.csv`
 - **salary_model_and_fx_policy:** `analysis/reports/data_cleaning/salary_model_and_fx_policy.json`
 
-## حدود التفسير
+## Interpretation Limitations
 
-1. كل التقديرات Synthetic/Estimated وليست قيمًا فعلية أو نصيحة مالية؛ قيمتها تتأثر بانحياز عينة الرواتب الفعلية الصغيرة/غير المتجانسة.
-2. معدلات FX تاريخية على يوم التدقيق، وليست سعر صرف تاريخ نشر كل إعلان؛ لا يوجد تعديل تضخم أو كلفة معيشة/PPP.
-3. يُسجل تاريخ الجمع فقط عند وجود حقل صريح؛ تاريخ الملف في Drive لا يثبت وقت جمع كل إعلان ولا يُستخدم بديلًا عنه.
-4. تطابق عنوان/شركة/موقع/رابط يولد candidate فقط. لا تحذف أي صف قبل تأكيد أن الإعلان يمثل الوظيفة نفسها.
-5. المصدر الحالي يضم snapshots ذات دلالات زمنية مختلفة؛ وجود السجل لا يعني أنه نشط حاليًا.
+1. All estimates are Synthetic/Estimated, not actual values or financial advice; their values are affected by the bias of the small/heterogeneous actual salary sample.
+2. FX rates are historical rates for the audit date, not the exchange rates on each posting's publication date; no inflation or cost-of-living/PPP adjustment was applied.
+3. Collection dates are recorded only when an explicit field exists; a file date in Drive does not establish the collection time of each posting and is not used as a substitute.
+4. A matching title/company/location/URL generates a candidate only. No row should be deleted before confirming that the posting represents the same job.
+5. The current source includes snapshots with different temporal meanings; the presence of a record does not mean that it is currently active.

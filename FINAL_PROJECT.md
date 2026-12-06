@@ -1,23 +1,10 @@
-# Final Project: Job Market Intelligence Dashboard
+# Web Application: Job Market Intelligence Dashboard
 
-The complete working application (FastAPI backend, React + TypeScript dashboard, data pipeline and
-ML components) is included as the Git submodule `final-project/`, pinned to commit
-`b754f7f3efc17af1eff6b308ef9a6815c58edbe9` (tag `depi-r5-submission-v2`).
-
-## Authorship and source
-
-Developed by Abdelhmeed Elshorbagy ([@abameda](https://github.com/abameda)) as part of this DEPI R5
-team project. The canonical repository, with its full development history, is
-https://github.com/abameda/R5_DEPI_Final_Project, owned and maintained by the author. This
-repository references it and does not copy it.
+The web application for our DEPI R5 team project: a FastAPI backend and a React + TypeScript
+dashboard, built on the job dataset the team collected, cleaned and analysed. It is linked here as
+the Git submodule `final-project/`. On GitHub, click the folder to browse the code.
 
 Live demo: https://r5depifinalproject.vercel.app
-
-## Access
-
-If the canonical repository is private, cloning the submodule requires access granted by its
-owner; request it from [@abameda](https://github.com/abameda). GitHub's "Download ZIP" does not
-include submodule contents, so use Git as shown below.
 
 ## Get the code
 
@@ -27,7 +14,7 @@ git clone --recurse-submodules https://github.com/nadanasser20062020-prog/jop_ma
 git submodule update --init
 ```
 
-The submodule is configured as shallow, so only the pinned commit is downloaded.
+GitHub's "Download ZIP" does not include the `final-project/` contents, so use Git as shown above.
 
 ## Run it
 

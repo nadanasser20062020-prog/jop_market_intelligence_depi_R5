@@ -2,9 +2,9 @@
 
 A job-market intelligence platform designed to help engineers in Egypt and the wider Arab region explore opportunities across regional and international markets. The platform will analyze collected job advertisements, highlight in-demand skills, compare markets, and help users identify relevant roles and learning opportunities.
 
-## Final Project Submission
+## Web Application
 
-The complete working application (frontend, backend and ML components) is included as the pinned Git submodule `final-project/`, developed and maintained by Abdelhmeed Elshorbagy. See [FINAL_PROJECT.md](FINAL_PROJECT.md) for authorship, access and run instructions.
+The team's dashboard (frontend and backend) is in `final-project/`. See [FINAL_PROJECT.md](FINAL_PROJECT.md) for how to run it.
 
 ## Project Status
 

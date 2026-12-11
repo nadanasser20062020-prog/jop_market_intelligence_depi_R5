@@ -1,4 +1,0 @@
-[submodule "final-project"]
-	path = final-project
-	url = https://github.com/abameda/R5_DEPI_Final_Project.git
-	shallow = true

@@ -2,10 +2,6 @@
 
 A job-market intelligence platform designed to help engineers in Egypt and the wider Arab region explore opportunities across regional and international markets. The platform will analyze collected job advertisements, highlight in-demand skills, compare markets, and help users identify relevant roles and learning opportunities.
 
-## Web Application
-
-The team's dashboard (frontend and backend) is in `final-project/`. See [FINAL_PROJECT.md](FINAL_PROJECT.md) for how to run it.
-
 ## Project Status
 
 - The initial audit and reproducible staging pass are complete for the source files currently available in `data/raw/`. Data-preparation scripts and reviewed skill/learning-resource references are now included.
